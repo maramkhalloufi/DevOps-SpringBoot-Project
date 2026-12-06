@@ -36,7 +36,7 @@ public class EquipementServiceImpl implements IEquipementService {
     }
 
     @Override
-    public Equipement EquipementParId(Long idEquipement) {
+    public Equipement getEquipementById(Long idEquipement) {
         return rrep.findById(idEquipement).orElse(null);
     }
 

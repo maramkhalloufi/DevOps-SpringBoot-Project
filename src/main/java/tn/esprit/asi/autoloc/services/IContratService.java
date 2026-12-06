@@ -10,7 +10,7 @@ public interface IContratService {
     void supprimerContrat(Long idContrat);
     Contrat modifierContrat(Contrat Contrat);
     List<Contrat> afficherListe();
-    Contrat ContratParId(Long idContrat);
+    Contrat getContratById(Long idContrat);
     List<Contrat> ajouterListe(List<Contrat> Contrats);
 
     Contrat ajouterReservation(Contrat c, LocalDate debut);

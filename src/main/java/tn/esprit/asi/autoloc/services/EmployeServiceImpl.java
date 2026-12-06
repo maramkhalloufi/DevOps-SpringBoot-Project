@@ -34,7 +34,7 @@ public class EmployeServiceImpl implements IEmployeService{
     }
 
     @Override
-    public Employe EmployeParId(long idEmploye) {
+    public Employe getEmployeById(long idEmploye) {
         return rrep.findById(idEmploye).get();
     }
 

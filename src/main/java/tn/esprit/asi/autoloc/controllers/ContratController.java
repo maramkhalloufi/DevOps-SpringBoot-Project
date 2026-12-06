@@ -2,6 +2,7 @@ package tn.esprit.asi.autoloc.controllers;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.asi.autoloc.dto.ContratDTO;
 import tn.esprit.asi.autoloc.entities.Contrat;
 import tn.esprit.asi.autoloc.services.IContratService;
 
@@ -15,12 +16,20 @@ public class ContratController {
     private final IContratService contratService;
 
     @PostMapping("/ajouter")
-    public Contrat ajouterContrat(@RequestBody Contrat contrat) {
+    public Contrat ajouterContrat(@RequestBody ContratDTO dto) {
+        Contrat contrat = new Contrat();
+        contrat.setDateSignature(dto.getDateSignature());
+        contrat.setMontantTotal(dto.getMontantTotal());
+        contrat.setValide(dto.isValide());
         return contratService.ajouterContrat(contrat);
     }
 
     @PutMapping("/modifier")
-    public Contrat modifierContrat(@RequestBody Contrat contrat) {
+    public Contrat modifierContrat(@RequestBody ContratDTO dto) {
+        Contrat contrat = contratService.contratParId(dto.getIdContrat());
+        contrat.setDateSignature(dto.getDateSignature());
+        contrat.setMontantTotal(dto.getMontantTotal());
+        contrat.setValide(dto.isValide());
         return contratService.modifierContrat(contrat);
     }
 

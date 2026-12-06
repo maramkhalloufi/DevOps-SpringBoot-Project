@@ -1,11 +1,16 @@
 package tn.esprit.asi.autoloc.entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
 public class Contrat {
 
     @Id
@@ -23,7 +28,4 @@ public class Contrat {
 
     @OneToMany(mappedBy = "contrat")
     private List<Paiement> paiements;
-
-    public void setReservation(Reservation res) {
-    }
 }

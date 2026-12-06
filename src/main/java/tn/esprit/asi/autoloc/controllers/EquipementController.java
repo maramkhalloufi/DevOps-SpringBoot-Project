@@ -2,6 +2,7 @@ package tn.esprit.asi.autoloc.controllers;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.asi.autoloc.dto.EquipementDTO;
 import tn.esprit.asi.autoloc.entities.Equipement;
 import tn.esprit.asi.autoloc.services.IEquipementService;
 
@@ -15,12 +16,16 @@ public class EquipementController {
     private final IEquipementService equipementService;
 
     @PostMapping("/ajouter")
-    public Equipement ajouterEquipement(@RequestBody Equipement equipement) {
+    public Equipement ajouterEquipement(@RequestBody EquipementDTO dto) {
+        Equipement equipement = new Equipement();
+        equipement.setLibelle(dto.getLibelle());
         return equipementService.ajouterEquipement(equipement);
     }
 
     @PutMapping("/modifier")
-    public Equipement modifierEquipement(@RequestBody Equipement equipement) {
+    public Equipement modifierEquipement(@RequestBody EquipementDTO dto) {
+        Equipement equipement = equipementService.getEquipementById(dto.getIdEquipement());
+        equipement.setLibelle(dto.getLibelle());
         return equipementService.modifierEquipement(equipement);
     }
 

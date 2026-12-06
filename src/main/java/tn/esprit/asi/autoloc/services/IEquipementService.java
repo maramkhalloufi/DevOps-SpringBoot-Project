@@ -9,7 +9,7 @@ public interface IEquipementService {
     void supprimerEquipement(Long idEquipement);
     Equipement modifierEquipement(Equipement Equipement);
     List<Equipement> afficherListe();
-    Equipement EquipementParId(Long idEquipement);
+    Equipement getEquipementById(Long idEquipement);
     List<Equipement> ajouterListe(List<Equipement> Equipements);
 
     Equipement equipementParId(Long id);

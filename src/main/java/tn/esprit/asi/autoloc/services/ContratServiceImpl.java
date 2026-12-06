@@ -38,7 +38,7 @@ public class ContratServiceImpl implements IContratService {
     }
 
     @Override
-    public Contrat ContratParId(Long idContrat) {
+    public Contrat getContratById(Long idContrat) {
         return crep.findById(idContrat).orElse(null);
     }
 
