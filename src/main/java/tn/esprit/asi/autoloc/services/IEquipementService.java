@@ -12,4 +12,5 @@ public interface IEquipementService {
     Equipement EquipementParId(Long idEquipement);
     List<Equipement> ajouterListe(List<Equipement> Equipements);
 
+    Equipement equipementParId(Long id);
 }

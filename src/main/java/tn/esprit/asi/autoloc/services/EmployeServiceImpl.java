@@ -42,4 +42,9 @@ public class EmployeServiceImpl implements IEmployeService{
     public List<Employe> ajouterListe(List<Employe> Employe) {
         return rrep.saveAll(Employe);
     }
+
+    @Override
+    public Employe employeParId(Long id) {
+        return null;
+    }
 }

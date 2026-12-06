@@ -11,4 +11,6 @@ public interface IEmployeService {
     List<Employe> afficherListe();
     Employe EmployeParId(long idEmploye);
     List<Employe> ajouterListe( List<Employe> Employe);
+
+    Employe employeParId(Long id);
 }

@@ -54,4 +54,9 @@ public class ContratServiceImpl implements IContratService {
         ct.setReservation(res);
         return crep.save(ct);
     }
+
+    @Override
+    public Contrat contratParId(Long id) {
+        return null;
+    }
 }

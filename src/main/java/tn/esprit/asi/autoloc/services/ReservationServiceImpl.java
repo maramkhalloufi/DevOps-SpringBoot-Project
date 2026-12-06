@@ -1,6 +1,5 @@
 package tn.esprit.asi.autoloc.services;
 
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.asi.autoloc.entities.Reservation;
@@ -18,7 +17,14 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     public Reservation ajouterReservation(Reservation reservation) {
-        return rrep.save(reservation);
+        //System.out.println("ajouterReservation va etre executee");
+        //System.out.println("Start:"+System.currentTimeMillis());
+        Reservation r = rrep.save(reservation);
+        if (r.getDateDebut() == null) {
+            throw new RuntimeException("Date Debut ne doit pas etre null.");
+        }
+        //System.out.println("End:"+System.currentTimeMillis());
+        return r;
     }
 
     @Override

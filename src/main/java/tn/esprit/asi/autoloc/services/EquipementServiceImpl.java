@@ -44,4 +44,9 @@ public class EquipementServiceImpl implements IEquipementService {
     public List<Equipement> ajouterListe(List<Equipement> Equipements) {
         return rrep.saveAll(Equipements);
     }
+
+    @Override
+    public Equipement equipementParId(Long id) {
+        return null;
+    }
 }

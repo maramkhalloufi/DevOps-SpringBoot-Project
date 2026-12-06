@@ -14,4 +14,6 @@ public interface IContratService {
     List<Contrat> ajouterListe(List<Contrat> Contrats);
 
     Contrat ajouterReservation(Contrat c, LocalDate debut);
+
+    Contrat contratParId(Long id);
 }
