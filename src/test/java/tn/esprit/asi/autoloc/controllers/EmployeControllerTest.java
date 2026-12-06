@@ -63,4 +63,11 @@ class EmployeControllerTest {
         verify(employeService).supprimerEmploye(5L);
         assertEquals(1, controller.afficherListe().size());
     }
+
+    @Test
+    void employeParId_appelleLeService() {
+        when(employeService.employeParId(3L)).thenReturn(new Employe());
+
+        assertEquals(Employe.class, controller.employeParId(3L).getClass());
+    }
 }

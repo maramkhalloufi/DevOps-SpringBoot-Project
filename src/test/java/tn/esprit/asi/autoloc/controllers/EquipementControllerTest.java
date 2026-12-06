@@ -61,4 +61,11 @@ class EquipementControllerTest {
         verify(equipementService).supprimerEquipement(5L);
         assertEquals(1, controller.afficherListe().size());
     }
+
+    @Test
+    void equipementParId_appelleLeService() {
+        when(equipementService.equipementParId(3L)).thenReturn(new Equipement());
+
+        assertEquals(Equipement.class, controller.equipementParId(3L).getClass());
+    }
 }

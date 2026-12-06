@@ -67,4 +67,18 @@ class ReservationControllerTest {
         assertEquals(1, controller.afficherListe().size());
         assertEquals(Reservation.class, controller.reservationParId(2L).getClass());
     }
+
+    @Test
+    void ajouterListeEtRecherches_appellentLeService() {
+        when(ires.ajouterListe(any())).thenReturn(List.of(new Reservation()));
+        when(ires.selectRByDB(LocalDate.of(2026, 12, 1))).thenReturn(new Reservation());
+        when(ires.selectByFinEtStatut(any(), any(), any())).thenReturn(List.of(new Reservation()));
+        when(ires.findReservationsByEquipement("GPS")).thenReturn(List.of(new Reservation()));
+
+        assertEquals(1, controller.ajouterListe(List.of(new Reservation())).size());
+        assertEquals(Reservation.class, controller.selectRByDB(LocalDate.of(2026, 12, 1)).getClass());
+        assertEquals(1, controller.selectByFinEtStatut(
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 5), StatutReservation.values()[0]).size());
+        assertEquals(1, controller.findReservationsByEquipement("GPS").size());
+    }
 }
